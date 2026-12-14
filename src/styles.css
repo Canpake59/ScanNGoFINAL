@@ -27,8 +27,51 @@ h1 {
   max-width: 400px;
 }
 
-#btn-scan-qr {
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
   cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #6cb6ff;
+  outline-offset: 3px;
+}
+
+#btn-scan-qr {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+#scan-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+#scan-options button,
+#stop-camera {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  background: white;
+  color: black;
+}
+
+#stop-camera {
+  display: block;
+  margin: 15px auto;
+}
+
+#status {
+  color: white;
+  min-height: 1.5em;
+  line-height: 1.5;
 }
 
 #btn-scan-qr img {
@@ -44,4 +87,5 @@ h1 {
   padding: 20px;
   max-width: 700px;
   background-color: white;
+  overflow-wrap: anywhere;
 }
