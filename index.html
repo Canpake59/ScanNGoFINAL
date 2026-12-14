@@ -1,28 +1,37 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title>QR Code Scanner</title>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="src/styles.css" />
-    <script src="https://rawgit.com/sitepoint-editors/jsqrcode/master/src/qr_packed.js"></script>
   </head>
 
   <body>
     <div id="container">
       <h1>Scan your items by tapping the QR Code below</h1>
 
-      <a id="btn-scan-qr">
-        <img src="https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2017/07/1499401426qr_icon.svg">
-      <a/>
+      <button type="button" id="btn-scan-qr">
+        <img src="src/qr-icon.svg" alt="Scan a QR code" />
+      </button>
 
-      <canvas hidden="" id="qr-canvas"></canvas>
+      <div id="scan-options" hidden>
+        <button type="button" id="use-camera">Use camera</button>
+        <button type="button" id="use-picture">Choose a picture</button>
+      </div>
+      <input type="file" id="picture" accept="image/*" hidden />
 
-      <div id="qr-result" hidden="">
+      <canvas hidden id="qr-canvas"></canvas>
+      <button type="button" id="stop-camera" hidden>Stop camera</button>
+
+      <p id="status" role="status"></p>
+
+      <div id="qr-result" hidden>
         <b>Data:</b> <span id="outputData"></span>
       </div>
     </div>
 
-    <script src="./src/qrCodeScanner.js"></script>
+    <script src="src/vendor/jsQR.js"></script>
+    <script src="src/qrCodeScanner.js"></script>
   </body>
 </html>
